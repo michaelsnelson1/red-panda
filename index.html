@@ -2,7 +2,7 @@
 <html lang="en"><head><meta charset="utf-8">
 <title>Red panda pal</title>
 <meta name="claude:search" content="A virtual pet game for a phone where you look after a cartoon red panda in a misty bamboo forest. Feed it, wash it, stroke it, throw it a ball and put it to bed, dress it in hats, glasses, scarves and tops, and play three mini games to earn acorns. Similar to Tamagotchi or Pou.">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <meta name="apple-mobile-web-app-title" content="Red panda">
 <meta name="theme-color" content="#8fcfc4">
 <meta name="mobile-web-app-capable" content="yes">
@@ -12,7 +12,8 @@
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon-192.png">
 <link rel="apple-touch-icon" href="icon-180.png">
-<style>@font-face{font-family:Fredoka;font-weight:300 700;font-display:swap;src:url(font.woff2) format("woff2")}</style>
+<style>@font-face{font-family:Fredoka;font-weight:300 700;font-display:swap;src:url(font.woff2) format("woff2")}
+html{touch-action:pan-x pan-y}</style>
 <style>
 :root{color-scheme:light;--ink:#37201a;--soft:#765d53;--paper:#fff;--tint:#f3efe9;--red:#d1482a;--leaf:#2f7d5b;
 --sky1:#8fd3cf;--sky2:#e8f6dc;--h1:#a9d8c4;--h2:#74b79c;--h3:#43906f;--b1:#5fa86a;--b2:#37805a;--w1:#c98f5c;--w2:#a86f42;--sun:#fff8d2}
@@ -401,6 +402,9 @@ if(hot&&hot.ready)hot.ready(begin);else begin(hot&&hot.data);
 }
 </script>
 <script>
+// No zooming: iPhones can ignore the viewport setting, so also cancel the pinch itself.
+for (const t of ['gesturestart', 'gesturechange']) document.addEventListener(t, e => e.preventDefault(), {passive: false});
+document.addEventListener('touchmove', e => e.touches.length > 1 && e.cancelable && e.preventDefault(), {passive: false});
 if ('serviceWorker' in navigator) {
   navigator.serviceWorker.register('sw.js').then(reg =>
     document.addEventListener('visibilitychange', () => document.hidden || reg.update().catch(() => {}))).catch(() => {});
