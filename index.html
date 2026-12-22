@@ -186,11 +186,11 @@ const ITEMS=[
 {id:'ginger',s:'top',x:1,sl:1,cuff:'#fff4e6',cloth:'#b8733a',n:'Gingerbread suit',p:65,k:0,d:(c,d,id)=>top_('#b8733a',`<path d="M80 392q15-14 30 0t30 0 30 0 30 0 30 0 30 0 30 0 30 0" stroke="#fff4e6" stroke-width="8" fill="none"/><path d="M128 262q18 34 72 34t72-34" stroke="#fff4e6" stroke-width="8" fill="none"/>`,id)+`<g fill="${c}"><circle cx="200" cy="318" r="10"/><circle cx="200" cy="348" r="10"/></g>`}];
 const BY=Object.fromEntries(ITEMS.map(i=>[i.id,i]));
 const PAL=['#d8432f','#2f7fb0','#57a55a','#f4bb3b','#ee86a5','#8a68b8','#4a3a36'];
-const SLOTS={hat:['Hats','84 -32 240 158'],face:['Specs','84 104 232 130'],neck:['Neck','104 222 192 134'],top:['Tops','8 228 384 250']};
+const SLOTS={hat:['Hats','84 -32 240 158'],face:['Specs','84 104 232 130'],neck:['Neck','104 222 192 134'],top:['Tops','20 228 360 250']};
 const colOf=i=>PAL[(S.col&&S.col[i.id])??i.k];
 const art=(i,id='x')=>{const c=colOf(i);return i.d(c,shade(c,.78),id)};
 // Every garment gets the same dark outline as the panda: a thicker dark copy sits behind it.
-const wear=(i,id='x')=>{const a=art(i,id),big=i.s==='top';return(big?'<g transform="matrix(1.26 0 0 1.17 -52 -38)">':'')+(i.bare?'':`<g stroke="#2b120e" stroke-width="12" stroke-linejoin="round">${a.replace(/(fill|stroke)="(?!none)[^"]*"/g,'$1="#2b120e"').replace(/stroke-width="([\d.]+)"/g,(_,n)=>`stroke-width="${+n+12}"`)}</g>`)+a+(big?'</g>':'')};
+const wear=(i,id='x')=>{const a=art(i,id),big=i.s==='top';return(big?'<g transform="matrix(1.18 0 0 1.17 -36 -38)">':'')+(i.bare?'':`<g stroke="#2b120e" stroke-width="12" stroke-linejoin="round">${a.replace(/(fill|stroke)="(?!none)[^"]*"/g,'$1="#2b120e"').replace(/stroke-width="([\d.]+)"/g,(_,n)=>`stroke-width="${+n+12}"`)}</g>`)+a+(big?'</g>':'')};
 const thumb=i=>`<svg viewBox="${SLOTS[i.s][1]}" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">${i.sl?sleeve(i,'l')+sleeve(i,'r'):''}${wear(i,'th'+i.id)}</svg>`;
 
 /* ---------- the red panda ---------- */
@@ -204,14 +204,14 @@ const jag=(t,dir)=>[-48,-32,-16,0,16,32,48].map((o,i)=>tailAt(t,o*dir,i%2?5:-4))
 const BANDS=[[.34,.47],[.6,.73],[.86,.97]].map(([a,b])=>'M'+[...jag(a,1),...jag(b,-1)].join('L')+'Z').join('');
 const tailEdge='M'+[...Array(21)].map((_,i)=>tailAt(i/20,-42,0)).join('L')+'A42 42 0 0 1 '+tailAt(1,42,0)+'L'+[...Array(21)].map((_,i)=>tailAt(1-i/20,42,0)).join('L')+'Z';
 // Arms: curves from shoulder to paw. A sleeve covers the first part of the same curve, so it always fits.
-const ARM={up:[[142,322],[52,330],[2,240]],l:[[142,298],[54,340],[56,436]],r:[[258,298],[346,340],[344,436]]};
+const ARM={up:[[142,322],[52,330],[2,240]],l:[[147,298],[68,340],[66,436]],r:[[253,298],[332,340],[334,436]]};
 const sleeve=(i,k)=>{const c=i.cloth||colOf(i),t=.62,mix=(a,b)=>[a[0]+(b[0]-a[0])*t,a[1]+(b[1]-a[1])*t],[a,b,z]=ARM[k],m=mix(a,b),e=mix(m,mix(b,z)),l=Math.hypot(e[0]-m[0],e[1]-m[1]),nx=-(e[1]-m[1])/l*31,ny=(e[0]-m[0])/l*31,p=`M${a}Q${m} ${e}`,q=`M${e[0]-nx} ${e[1]-ny}L${e[0]+nx} ${e[1]+ny}`;
  return`<g fill="none"><path d="${p}" stroke="${LINE}" stroke-width="72"/><path d="${p}" stroke="${k==='r'?shade(c,.84):c}" stroke-width="60"/><path d="${q}" stroke="${LINE}" stroke-width="22" stroke-linecap="round"/><path d="${q}" stroke="${i.cuff||shade(c,.78)}" stroke-width="11" stroke-linecap="round"/></g>`};
 const arm=(k,t)=>{const[a,b,z]=ARM[k],d=`M${a}Q${b} ${z}`,x=z[0],claw=(x,y,r)=>`<path d="M-5 0L0-12L5 0Z" transform="translate(${x} ${y}) rotate(${r})" fill="#fff" stroke="${LINE}" stroke-width="3.5" stroke-linejoin="round"/>`;
  return`<g${k==='up'?' class="wave"':''} stroke-linecap="round">${k==='up'?claw(-34,206,-48)+claw(-19,191,-22)+claw(2,188,6)+claw(19,200,34):claw(x-15,463,190)+claw(x,468,180)+claw(x+15,463,170)}
 <path d="${d}" stroke="${LINE}" stroke-width="64" fill="none"/>${k==='up'?`<circle cx="-7" cy="222" r="37" fill="${LINE}"/>`:''}<path d="${d}" stroke="${k==='r'?D2:D}" stroke-width="52" fill="none"/>
 ${k==='up'?`<circle cx="-7" cy="222" r="31" fill="${D}"/><path d="M60 332Q22 312 0 270" stroke="${D2}" stroke-width="10" fill="none"/><path d="M118 299Q70 296 42 262" stroke="#94504a" stroke-width="5" fill="none"/><g fill="#ee9b7e" stroke="${LINE}" stroke-width="3"><path d="M-22 236Q-10 212 6 226Q16 238 4 244Q-6 244-12 248Q-24 248-22 236Z"/><ellipse cx="-29" cy="221" rx="5" ry="6.5"/><ellipse cx="-19" cy="206" rx="5.5" ry="7"/><ellipse cx="-2" cy="203" rx="5.5" ry="7"/><ellipse cx="13" cy="213" rx="5" ry="6.5"/></g>`
- :`<path d="M${x-9} 448v15M${x+8} 448v15" stroke="${LINE}" stroke-width="4.5"/>${k==='l'?`<path d="M96 332Q40 362 37 430" stroke="#94504a" stroke-width="5" fill="none"/>`:''}`}
+ :`<path d="M${x-9} 448v15M${x+8} 448v15" stroke="${LINE}" stroke-width="4.5"/>${k==='l'?`<path d="M106 332Q50 362 47 430" stroke="#94504a" stroke-width="5" fill="none"/>`:''}`}
 ${t&&t.sl?sleeve(t,k):''}</g>`};
 function face(e,m){
  const eye=x=>e==='open'||e==='sad'?`<circle cx="${x}" cy="172" r="19.5" fill="#150908"/><path d="M${x<200?x-13:x+13} 163Q${x<200?x-17:x+17} 176 ${x<200?x-7:x+7} 185" stroke="#fff" stroke-width="3.4" stroke-linecap="round" fill="none"/><g class="look"><circle cx="${x+(x<200?5:-5)}" cy="165" r="5.8" fill="#fff"/></g>${e==='sad'?`<path d="M${x<200?x-18:x+18} 146Q${x} 138 ${x<200?x+16:x-16} 134" stroke="${RD}" stroke-width="7" stroke-linecap="round" fill="none"/>`:''}`
@@ -224,7 +224,7 @@ function face(e,m){
 function panda({e='open',m='smile',o=S.wear,dirt=0,id='p'}={}){
  const it=k=>o[k]&&BY[o[k]],t=it('top'),up=m==='smile'||m==='open';
  const HEAD='M200 64C272 64 321 104 331 162C335 186 334 206 325 221L332 227L317 233L319 242L303 243C277 260 240 267 200 267C160 267 123 260 97 243L81 242L83 233L68 227L75 221C66 206 65 186 69 162C79 104 128 64 200 64Z';
- const BODY='M138 244C104 284 80 340 78 402C76 442 84 476 102 500C82 505 77 529 92 535C120 541 160 540 178 535C191 530 188 510 190 486Q200 480 210 486C212 510 209 530 222 535C240 540 280 541 308 535C323 529 318 505 300 500C316 476 324 442 322 402C320 340 296 284 262 244Z';
+ const BODY='M140 244C118 284 107 318 100 350C86 384 80 436 106 462C96 474 95 488 102 500C82 505 77 529 92 535C120 541 160 540 178 535C191 530 188 510 190 497Q200 491 210 497C212 510 209 530 222 535C240 540 280 541 308 535C323 529 318 505 300 500C305 488 304 474 294 462C320 436 314 384 300 350C293 318 282 284 260 244Z';
  const two=f=>f(0)+`<g transform="matrix(-1 0 0 1 400 0)">${f(1)}</g>`;
  const ear=f=>`<g stroke-linejoin="round"><path d="M84 138L56 172L68 174L40 200L57 203L33 229L58 228L50 246L84 238L112 200Z" fill="${W}" stroke="${LINE}" stroke-width="6.5"/><path d="M60 230L54 242L82 235L92 206L74 190Q74 216 60 230Z" fill="${GREY}"/>
 <path d="M82 162C46 120 24 58 42 34C70 12 138 42 178 90L124 156Z" fill="${W}" stroke="${LINE}" stroke-width="6.5"/><path d="M84 146C60 116 44 72 56 56C80 48 118 72 142 104L112 148Z" fill="#d9573a"/><path d="M84 146C66 122 52 92 53 68C66 96 92 112 120 122L112 148Z" fill="#a53b28"/><path d="M88 152L80 130L93 133L88 114L104 119L104 101L118 109L122 94L140 104L128 150Z" fill="${LINE}"/><path d="M92 158L88 138L100 141L97 124L111 128L112 111L124 118L128 104L150 100L140 160Z" fill="${f?shade(R,.9):R}"/></g>`;
@@ -237,9 +237,9 @@ ${arm('r',t)}${arm(up?'up':'l',t)}
 ${two(f=>`<path d="M146 236L150 262L140 268L144 284L134 292L134 312L122 322L126 344L115 352L119 376L110 386L116 410L107 420L112 446L100 438L94 462L60 474V236Z" fill="${f?shade(R,.88):R}"/>`)}
 <path d="M266 250C294 310 302 400 280 452C268 486 270 520 264 545H340V250Z" fill="#2b0d0a" opacity=".22"/><path d="M70 236H330V262Q200 314 70 262Z" fill="#2b0d0a" opacity=".38"/>
 <path d="M146 298L160 318L162 306L172 330L178 312L190 338L198 314L208 336L214 312L226 332L232 308L242 320L250 298Q200 312 146 298Z" fill="${D2}"/>
-${two(()=>`<path d="M104 480L114 494L118 482L128 498L134 484L144 498L150 484L160 496L168 486L190 500V545H80Z" fill="${D2}" opacity=".7"/>`)}</g>
+${two(()=>`<path d="M90 488L112 500L118 490L128 504L134 492L144 505L150 494L160 506L168 497L190 508V545H80Z" fill="${D2}" opacity=".7"/>`)}</g>
 <path d="${BODY}" fill="none" stroke="${LINE}" stroke-width="6.5" stroke-linejoin="round"/>
-<g fill="none" stroke="${LINE}" stroke-linecap="round" stroke-width="5">${two(()=>`<path d="M128 446Q152 482 190 485M102 501Q122 494 146 499M106 520v13M124 521v15M143 521v14"/>`)}</g><path d="M91 356Q86 380 86 402" stroke="#f7a07c" stroke-width="4.5" stroke-linecap="round"/>
+<g fill="none" stroke="${LINE}" stroke-linecap="round" stroke-width="5">${two(()=>`<path d="M106 462C126 480 160 488 201 488M102 501Q122 494 146 499M106 520v13M124 521v15M143 521v14"/>`)}</g><path d="M99 376Q92 396 94 416" stroke="#f7a07c" stroke-width="4.5" stroke-linecap="round"/>
 ${t?wear(t,id):''}
 ${two(ear)}
 <path d="${HEAD}" fill="${R}"/>
