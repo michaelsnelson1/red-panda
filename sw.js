@@ -1,6 +1,6 @@
 // Keeps the whole game on the phone so it opens without internet.
 // Other sites can share this web address, so only touch caches with our prefix.
-const PREFIX = 'redpanda-', CACHE = PREFIX + 'b0166e45d0';
+const PREFIX = 'redpanda-', CACHE = PREFIX + '4b1e9c4467';
 const FILES = ["./", "manifest.webmanifest", "font.woff2", "icon-180.png", "icon-192.png", "icon-512.png"];
 self.addEventListener('install', e => e.waitUntil(
   caches.open(CACHE).then(c => c.addAll(FILES.map(f => new Request(f, {cache: 'reload'})))).then(() => self.skipWaiting())));
